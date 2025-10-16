@@ -1,0 +1,24 @@
+Built by datrill. Parts of this repo are inspired by OWASP labs and common infosec learning resources.
+
+
+---
+
+## 2) `requirements.txt`
+flask>=2.0
+requests>=2.28
+beautifulsoup4>=4.12
+lxml>=4.9
+markdown2>=2.4
+reportlab>=3.6
+bcrypt>=4.0
+scapy>=2.5
+
+
+Notes:
+- `bcrypt` is optional if you don't need bcrypt cracking; include it if you want that feature.
+- `scapy` requires root privileges for packet sniffing; only use wifi_scanner in lab and with appropriate privileges.
+- If you later add more libs, run `pip freeze > requirements.txt` from your venv to update.
+
+---
+
+#

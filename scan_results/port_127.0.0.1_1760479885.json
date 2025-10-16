@@ -1,0 +1,25 @@
+{
+  "host": "127.0.0.1",
+  "ip": "127.0.0.1",
+  "scanned_ports": 1024,
+  "open_ports": [
+    {
+      "port": 135,
+      "service": "epmap"
+    },
+    {
+      "port": 445,
+      "service": "microsoft-ds"
+    },
+    {
+      "port": 902,
+      "service": "unknown"
+    },
+    {
+      "port": 912,
+      "service": "unknown"
+    }
+  ],
+  "duration_seconds": 5.64,
+  "timestamp": "2025-10-14T22:11:31.402747Z"
+}

@@ -1,0 +1,76 @@
+/* static/style.css - clean, minimal dashboard styling */
+
+body {
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: #f2f6fb;
+  margin: 0;
+  color: #1f2937;
+}
+
+.container {
+  max-width: 900px;
+  margin: 36px auto;
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 28px;
+  box-shadow: 0 6px 20px rgba(20,30,60,0.08);
+}
+
+h1 {
+  margin: 0 0 8px 0;
+  font-size: 24px;
+  color: #111827;
+}
+
+.muted {
+  color: #6b7280;
+  margin-top: 0;
+  margin-bottom: 18px;
+}
+
+.card {
+  border-radius: 8px;
+  padding: 14px 16px;
+  background: #fbfdff;
+  border: 1px solid #eef2f8;
+  margin-bottom: 12px;
+}
+
+.card h2 {
+  margin: 0 0 8px 0;
+  font-size: 16px;
+  color: #0f172a;
+}
+
+input[type="text"], input[type="file"]{
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #d1d5db;
+  margin-right: 8px;
+  min-width: 220px;
+}
+
+button {
+  background: linear-gradient(180deg,#2563eb,#1e40af);
+  color: white;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+button:hover { opacity: 0.95; }
+
+.links {
+  margin-top: 10px;
+}
+
+pre.log {
+  background: #0b1220;
+  color: #dbeafe;
+  padding: 12px;
+  border-radius: 8px;
+  overflow-x: auto;
+  max-height: 420px;
+}

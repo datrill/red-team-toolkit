@@ -1,0 +1,74 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Red Team Toolkit — Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>Red Team Toolkit — Dashboard</h1>
+    <p class="muted">Lab-only dashboard. Do NOT expose publicly.</p>
+
+    <section class="card">
+      <h2>Port Scanner</h2>
+      <form action="{{ url_for('run_portscan') }}" method="post">
+        Host: <input name="host" value="127.0.0.1">
+        Ports: <input name="ports" value="1-1024">
+        Threads: <input name="threads" value="100">
+        <button type="submit">Run Port Scan</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Header Checker</h2>
+      <form action="{{ url_for('run_headercheck') }}" method="post">
+        URL: <input name="url" placeholder="https://example.com">
+        <button type="submit">Check Headers</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Form Scanner</h2>
+      <form action="{{ url_for('run_formscan') }}" method="post">
+        URL: <input name="url" placeholder="http://localhost:3000">
+        <button type="submit">Scan Forms</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Hash Cracker</h2>
+      <form action="{{ url_for('run_hashcrack') }}" method="post" enctype="multipart/form-data">
+        Hash: <input name="hash" placeholder="hashstring">
+        Wordlist: <input type="file" name="wordlist">
+        <button type="submit">Start Crack</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Brute Force Attacker (lab)</h2>
+      <form action="{{ url_for('run_bruteforce') }}" method="post" enctype="multipart/form-data">
+        Target URL: <input name="target_url" value="http://127.0.0.1:5000/login">
+        Username (optional): <input name="username">
+        Wordlist: <input type="file" name="wordlist">
+        XFF (simulate IP): <input name="xff" placeholder="10.0.0.5">
+        <button type="submit">Start Attack</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Wi-Fi Scanner (monitor mode required)</h2>
+      <form action="{{ url_for('run_wifiscan') }}" method="post">
+        Interface: <input name="iface" placeholder="wlan0mon">
+        Timeout (s): <input name="timeout" value="30">
+        <button type="submit">Scan Wifi</button>
+      </form>
+    </section>
+
+    <p class="links">
+      <a href="{{ url_for('tasks_list') }}">View Tasks</a> |
+      <a href="{{ url_for('results_index') }}">Download Results</a>
+    </p>
+  </div>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Tasks</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>Tasks</h1>
+    <ul>
+    {% for tid, t in tasks.items() %}
+      <li>
+        <a href="{{ url_for('task_view', task_id=tid) }}">{{ tid }}</a>
+        — status: {{ t.status }} — started: {{ t.started | default(0) }}
+      </li>
+    {% else %}
+      <li>No tasks yet</li>
+    {% endfor %}
+    </ul>
+    <p><a href="{{ url_for('index') }}">Back</a></p>
+  </div>
+</body>
+</html>
